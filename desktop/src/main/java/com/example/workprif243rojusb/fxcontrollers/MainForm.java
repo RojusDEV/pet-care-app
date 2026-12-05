@@ -17,6 +17,8 @@ import javafx.scene.layout.Pane;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
 import java.util.ResourceBundle;
 
@@ -30,6 +32,9 @@ public class MainForm implements Initializable {
     public TextField servicePriceField;
     public ComboBox<ServiceDuration> serviceDurationField;
     public CheckBox serviceAvailabilityCheck;
+    public CheckBox serviceInactiveCheck;
+    public ListView<PetSpecies> serviceSpeciesList;
+    public ListView<Reservation> serviceReservationsList;
     public ListView<Employee> serviceAssignedEmployeesList;
     public ListView<Employee> serviceCompanyEmployeeList;
     public ComboBox<Company> serviceCompanyFilterSelect;
@@ -83,6 +88,12 @@ public class MainForm implements Initializable {
         serviceAvailabilityCheck.setSelected(service.isTemporarilyUnavailable());
         editingCompany = ownCompany() != null ? ownCompany() : service.getCompany();
         serviceAssignedEmployeesList.getItems().setAll(service.getAssignedCaregivers());
+        serviceInactiveCheck.setSelected(service.isInactive());
+        serviceSpeciesList.getSelectionModel().clearSelection();
+        service.getPetSpecies().forEach(serviceSpeciesList.getSelectionModel()::select);
+        serviceReservationsList.getItems().setAll(customHibernate.getReservationsByService(service).stream()
+                .sorted(Comparator.comparing(Reservation::getStartTime).reversed())
+                .toList());
         refreshCompanyEmployees();
     }
 
@@ -149,6 +160,9 @@ public class MainForm implements Initializable {
         servicePriceField.clear();
         serviceDurationField.setValue(null);
         serviceAvailabilityCheck.setSelected(false);
+        serviceInactiveCheck.setSelected(false);
+        serviceSpeciesList.getSelectionModel().clearSelection();
+        serviceReservationsList.getItems().clear();
         editingCompany = ownCompany();
         serviceAssignedEmployeesList.getItems().clear();
         refreshCompanyEmployees();
@@ -167,6 +181,7 @@ public class MainForm implements Initializable {
         if (serviceType == null) errors.add("Pasirinkite paslaugos tipą.");
         if (serviceDuration == null) errors.add("Pasirinkite paslaugos trukmę.");
         if (editingCompany == null) errors.add("Paslaugą gali sukurti tik įmonės vadovas (prisijunkite kaip įmonė).");
+        if (serviceSpeciesList.getSelectionModel().getSelectedItems().isEmpty()) errors.add("Pasirinkite, kokiems gyvūnams teikiama paslauga.");
 
         float price = 0;
         String priceText = servicePriceField.getText();
@@ -193,6 +208,8 @@ public class MainForm implements Initializable {
         service.setPrice(price);
         service.setServiceDuration(serviceDuration);
         service.setTemporarilyUnavailable(serviceAvailabilityCheck.isSelected());
+        service.setInactive(serviceInactiveCheck.isSelected());
+        service.setPetSpecies(new HashSet<>(serviceSpeciesList.getSelectionModel().getSelectedItems()));
         service.setCompany(editingCompany);
         service.setAssignedCaregivers(new ArrayList<>(serviceAssignedEmployeesList.getItems()));
         return true;
@@ -242,14 +259,30 @@ public class MainForm implements Initializable {
             FxUtils.showWarning("Nepasirinkta paslauga", "Pirmiausia sąraše pasirinkite paslaugą, kurią norite ištrinti.");
             return;
         }
-        if (!FxUtils.showConfirmation("Ištrinti paslaugą?", "Ar tikrai norite ištrinti \"" + service.getTitle() + "\"?")) {
-            return;
-        }
-        if (!genericHibernate.delete(service)) {
+        int reservationCount = customHibernate.getReservationsByService(service).size();
+        if (reservationCount > 0) {
+            markServiceInactive(service, reservationCount);
+        } else if (FxUtils.showConfirmation("Ištrinti paslaugą?", "Ar tikrai norite ištrinti \"" + service.getTitle() + "\"?")
+                && !genericHibernate.delete(service)) {
             FxUtils.showError("Nepavyko ištrinti", "Paslaugos ištrinti nepavyko.");
         }
         refresh();
         clearInputs();
+    }
+
+    private void markServiceInactive(Service service, int reservationCount) {
+        if (service.isInactive()) {
+            FxUtils.showInfo("Paslauga jau neaktyvi", "Paslauga turi rezervacijų, todėl jos ištrinti negalima.");
+            return;
+        }
+        if (!FxUtils.showConfirmation("Paslaugos ištrinti negalima",
+                "Paslauga turi rezervacijų (" + reservationCount + "), todėl ji bus tik pažymėta kaip neaktyvi. Tęsti?")) {
+            return;
+        }
+        service.setInactive(true);
+        if (!genericHibernate.update(service)) {
+            FxUtils.showError("Nepavyko atnaujinti", "Paslaugos pažymėti neaktyvia nepavyko.");
+        }
     }
 
     private void refresh() {
@@ -284,6 +317,9 @@ public class MainForm implements Initializable {
         serviceAssignedEmployeesList.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
         serviceCompanyEmployeeList.setPlaceholder(new Label("Įmonė neturi darbuotojų"));
         serviceAssignedEmployeesList.setPlaceholder(new Label("Niekas nepriskirtas"));
+        serviceSpeciesList.getItems().setAll(PetSpecies.values());
+        serviceSpeciesList.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
+        serviceReservationsList.setPlaceholder(new Label("Rezervacijų nėra"));
     }
 
     public void loadInfo() {

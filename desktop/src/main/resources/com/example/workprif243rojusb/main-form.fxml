@@ -60,6 +60,11 @@
                                 <Button layoutX="472.0" layoutY="176.0" mnemonicParsing="false" onAction="#unassignSelectedEmployees" prefWidth="72.0" text="Pašalinti ↑" />
                                 <Label layoutX="394.0" layoutY="208.0" text="Atliks šią paslaugą" />
                                 <ListView fx:id="serviceAssignedEmployeesList" layoutX="394.0" layoutY="226.0" prefHeight="94.0" prefWidth="150.0" />
+                                <CheckBox fx:id="serviceInactiveCheck" layoutX="570.0" layoutY="32.0" mnemonicParsing="false" text="Inactive" />
+                                <Label layoutX="570.0" layoutY="56.0" text="Kokiems gyvūnams" />
+                                <ListView fx:id="serviceSpeciesList" layoutX="570.0" layoutY="74.0" prefHeight="122.0" prefWidth="150.0" />
+                                <Label layoutX="570.0" layoutY="208.0" text="Rezervacijų istorija" />
+                                <ListView fx:id="serviceReservationsList" layoutX="570.0" layoutY="226.0" prefHeight="130.0" prefWidth="330.0" />
                                 <Button layoutX="204.0" layoutY="332.0" mnemonicParsing="false" onAction="#createNewService" text="Create" />
                                 <Button layoutX="276.0" layoutY="332.0" mnemonicParsing="false" onAction="#updateService" text="Update" />
                                 <Button layoutX="347.0" layoutY="332.0" mnemonicParsing="false" onAction="#deleteService" text="Delete" />

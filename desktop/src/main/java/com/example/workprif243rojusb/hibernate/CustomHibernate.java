@@ -62,6 +62,11 @@ public class CustomHibernate extends GenericHibernate {
                 List.of(cb.equal(root.get("pet").get("id"), pet.getId())));
     }
 
+    public List<Reservation> getReservationsByService(Service service) {
+        return findWhere(Reservation.class, (cb, root) ->
+                List.of(cb.equal(root.get("service").get("id"), service.getId())));
+    }
+
     public List<Reservation> getFilteredReservations(Client client, ReservationStatus status) {
         return findWhere(Reservation.class, (cb, root) -> {
             List<Predicate> predicates = new ArrayList<>();

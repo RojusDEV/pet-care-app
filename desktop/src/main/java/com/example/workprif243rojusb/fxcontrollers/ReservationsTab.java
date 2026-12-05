@@ -160,6 +160,9 @@ public class ReservationsTab {
         if (price == null || price < 0) errors.add("Kaina turi būti neneigiamas skaičius (pvz. 25.00).");
 
         if (creating && service != null && service.isTemporarilyUnavailable()) errors.add("Paslauga laikinai neteikiama.");
+        if (creating && service != null && service.isInactive()) errors.add("Paslauga neaktyvi.");
+        if (creating && service != null && pet != null && !service.getPetSpecies().isEmpty()
+                && !service.getPetSpecies().contains(pet.getSpecies())) errors.add("Ši paslauga augintinio rūšiai neteikiama.");
         if (creating && pet != null && !pet.isActive()) errors.add("Augintinis pažymėtas kaip neaktyvus.");
 
         if (FxUtils.showErrorsIfAny(errors)) return false;

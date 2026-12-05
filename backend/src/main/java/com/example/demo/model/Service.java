@@ -8,7 +8,9 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Getter
 @Setter
@@ -27,6 +29,7 @@ public class Service {
     @Enumerated(EnumType.STRING)
     private ServiceDuration serviceDuration;
     private boolean temporarilyUnavailable = false;
+    private boolean inactive = false;
     @ManyToOne
     @JoinColumn(name = "company_id")
     private Company company;
@@ -36,6 +39,12 @@ public class Service {
             joinColumns = @JoinColumn(name = "service_id"),
             inverseJoinColumns = @JoinColumn(name = "employee_id"))
     private List<Employee> assignedCaregivers = new ArrayList<>();
+
+    @ElementCollection(fetch = FetchType.EAGER)
+    @Enumerated(EnumType.STRING)
+    @CollectionTable(name = "service_pet_species", joinColumns = @JoinColumn(name = "service_id"))
+    @Column(name = "species")
+    private Set<PetSpecies> petSpecies = new HashSet<>();
 
     public Service(int id) {
         this.id = id;
@@ -50,6 +59,6 @@ public class Service {
 
     @Override
     public String toString() {
-        return id + ":" + title;
+        return id + ":" + title + (inactive ? " (neaktyvi)" : "");
     }
 }
