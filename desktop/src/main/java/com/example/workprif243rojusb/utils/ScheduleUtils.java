@@ -3,6 +3,7 @@ package com.example.workprif243rojusb.utils;
 import com.example.workprif243rojusb.hibernate.CustomHibernate;
 import com.example.workprif243rojusb.model.*;
 
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -19,59 +20,66 @@ public class ScheduleUtils {
 
     public List<String> getFreeSlots(User provider, LocalDate date) {
         List<String> freeSlots = new ArrayList<>();
-
-        WorkSchedule schedule = null;
-        for (WorkSchedule ws : customHibernate.getSchedulesByProvider(provider)) {
-            if (ws.getDayOfWeek() == date.getDayOfWeek()) {
-                schedule = ws;
-                break;
-            }
-        }
+        WorkSchedule schedule = findScheduleForDay(provider, date.getDayOfWeek());
         if (schedule == null) {
             return freeSlots;
         }
 
         List<TimeOff> timeOffs = customHibernate.getTimeOffsByProvider(provider);
-        List<Reservation> reservations = new ArrayList<>();
-        for (Reservation r : customHibernate.getReservationsOfProvider(provider)) {
-            if (r.getStatus() != ReservationStatus.CANCELLED && r.getStatus() != ReservationStatus.REJECTED) {
-                reservations.add(r);
-            }
-        }
+        List<Reservation> reservations = getActiveReservations(provider);
 
-        LocalDateTime dayEnd = LocalDateTime.of(date, schedule.getEndTime());
         LocalDateTime slotStart = LocalDateTime.of(date, schedule.getStartTime());
+        LocalDateTime dayEnd = LocalDateTime.of(date, schedule.getEndTime());
 
         while (!slotStart.plusMinutes(SLOT_MINUTES).isAfter(dayEnd)) {
             LocalDateTime slotEnd = slotStart.plusMinutes(SLOT_MINUTES);
 
-            boolean blocked = false;
-            if (schedule.getBreakStart() != null && schedule.getBreakEnd() != null) {
-                blocked = overlaps(slotStart, slotEnd,
-                        LocalDateTime.of(date, schedule.getBreakStart()), LocalDateTime.of(date, schedule.getBreakEnd()));
-            }
-            for (TimeOff timeOff : timeOffs) {
-                if (overlaps(slotStart, slotEnd, timeOff.getStartTime(), timeOff.getEndTime())) {
-                    blocked = true;
+            if (!isBlocked(schedule, timeOffs, slotStart, slotEnd)) {
+                long freePlaces = schedule.getMaxPets() - countOverlapping(reservations, slotStart, slotEnd);
+                if (freePlaces > 0) {
+                    freeSlots.add(formatSlot(slotStart, slotEnd, freePlaces));
                 }
             }
-
-            if (!blocked) {
-                int taken = 0;
-                for (Reservation r : reservations) {
-                    if (overlaps(slotStart, slotEnd, r.getStartTime(), r.getEndTime())) {
-                        taken++;
-                    }
-                }
-                if (taken < schedule.getMaxPets()) {
-                    freeSlots.add(slotStart.format(FxUtils.TIME) + "-" + slotEnd.format(FxUtils.TIME)
-                            + " (laisva vietų: " + (schedule.getMaxPets() - taken) + ")");
-                }
-            }
-
             slotStart = slotEnd;
         }
         return freeSlots;
+    }
+
+    private WorkSchedule findScheduleForDay(User provider, DayOfWeek day) {
+        return customHibernate.getSchedulesByProvider(provider).stream()
+                .filter(ws -> ws.getDayOfWeek() == day)
+                .findFirst()
+                .orElse(null);
+    }
+
+    private List<Reservation> getActiveReservations(User provider) {
+        return customHibernate.getReservationsOfProvider(provider).stream()
+                .filter(r -> r.getStatus() != ReservationStatus.CANCELLED && r.getStatus() != ReservationStatus.REJECTED)
+                .toList();
+    }
+
+    private boolean isBlocked(WorkSchedule schedule, List<TimeOff> timeOffs, LocalDateTime slotStart, LocalDateTime slotEnd) {
+        return isOnBreak(schedule, slotStart, slotEnd) || timeOffs.stream()
+                .anyMatch(t -> overlaps(slotStart, slotEnd, t.getStartTime(), t.getEndTime()));
+    }
+
+    private boolean isOnBreak(WorkSchedule schedule, LocalDateTime slotStart, LocalDateTime slotEnd) {
+        if (schedule.getBreakStart() == null || schedule.getBreakEnd() == null) {
+            return false;
+        }
+        LocalDate date = slotStart.toLocalDate();
+        return overlaps(slotStart, slotEnd,
+                LocalDateTime.of(date, schedule.getBreakStart()), LocalDateTime.of(date, schedule.getBreakEnd()));
+    }
+
+    private long countOverlapping(List<Reservation> reservations, LocalDateTime slotStart, LocalDateTime slotEnd) {
+        return reservations.stream()
+                .filter(r -> overlaps(slotStart, slotEnd, r.getStartTime(), r.getEndTime()))
+                .count();
+    }
+
+    private String formatSlot(LocalDateTime start, LocalDateTime end, long freePlaces) {
+        return start.format(FxUtils.TIME) + "-" + end.format(FxUtils.TIME) + " (laisva vietų: " + freePlaces + ")";
     }
 
     private boolean overlaps(LocalDateTime aStart, LocalDateTime aEnd, LocalDateTime bStart, LocalDateTime bEnd) {
