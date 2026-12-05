@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox spacing="10.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.workprif243rojusb.fxcontrollers.ReservationsTab">
+    <padding>
+        <Insets top="10.0" right="10.0" bottom="10.0" left="10.0"/>
+    </padding>
+    <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+        <HBox spacing="6.0">
+            <ComboBox fx:id="clientFilter" prefWidth="200.0" promptText="Filter by client" onAction="#loadReservations"/>
+            <ComboBox fx:id="statusFilter" prefWidth="160.0" promptText="Filter by status" onAction="#loadReservations"/>
+            <Button text="All" onAction="#showAllReservations"/>
+        </HBox>
+        <TableView fx:id="reservationTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="idCol" prefWidth="40.0" text="ID"/>
+                <TableColumn fx:id="clientCol" prefWidth="90.0" text="Client"/>
+                <TableColumn fx:id="petCol" prefWidth="70.0" text="Pet"/>
+                <TableColumn fx:id="serviceCol" prefWidth="90.0" text="Service"/>
+                <TableColumn fx:id="caregiverCol" prefWidth="90.0" text="Caregiver"/>
+                <TableColumn fx:id="startCol" prefWidth="110.0" text="Start"/>
+                <TableColumn fx:id="endCol" prefWidth="110.0" text="End"/>
+                <TableColumn fx:id="priceCol" prefWidth="60.0" text="Price"/>
+                <TableColumn fx:id="statusCol" prefWidth="90.0" text="Status"/>
+            </columns>
+        </TableView>
+    </VBox>
+    <VBox spacing="10.0" prefWidth="330.0" minWidth="330.0">
+        <GridPane hgap="8.0" vgap="6.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="90.0"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            <Label text="Client *" GridPane.rowIndex="0"/>
+            <ComboBox fx:id="clientField" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            <Label text="Pet *" GridPane.rowIndex="1"/>
+            <ComboBox fx:id="petField" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            <Label text="Service *" GridPane.rowIndex="2"/>
+            <ComboBox fx:id="serviceField" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+            <Label text="Caregiver" GridPane.rowIndex="3"/>
+            <ComboBox fx:id="caregiverField" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+            <Label text="Start *" GridPane.rowIndex="4"/>
+            <HBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                <DatePicker fx:id="startDateField" HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="startTimeField" prefWidth="60.0" promptText="HH:mm"/>
+            </HBox>
+            <Label text="End *" GridPane.rowIndex="5"/>
+            <HBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                <DatePicker fx:id="endDateField" HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="endTimeField" prefWidth="60.0" promptText="HH:mm"/>
+            </HBox>
+            <Label text="Price *" GridPane.rowIndex="6"/>
+            <TextField fx:id="priceField" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+            <Label text="Status *" GridPane.rowIndex="7"/>
+            <ComboBox fx:id="statusField" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+            <Label text="Client notes" GridPane.rowIndex="8"/>
+            <TextArea fx:id="notesField" prefRowCount="4" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="8"/>
+        </GridPane>
+        <HBox spacing="8.0">
+            <Button text="Create" onAction="#createReservation"/>
+            <Button text="Update" onAction="#updateReservation"/>
+            <Button text="Delete" onAction="#deleteReservation"/>
+            <Button text="Clear" onAction="#clearForm"/>
+        </HBox>
+    </VBox>
+</HBox>

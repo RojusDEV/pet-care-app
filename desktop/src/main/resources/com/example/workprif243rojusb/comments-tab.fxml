@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox spacing="10.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.workprif243rojusb.fxcontrollers.CommentsTab">
+    <padding>
+        <Insets top="10.0" right="10.0" bottom="10.0" left="10.0"/>
+    </padding>
+    <VBox spacing="6.0" prefWidth="550.0">
+        <Label text="Provider"/>
+        <ComboBox fx:id="providerField" maxWidth="Infinity" onAction="#loadComments"/>
+        <TreeView fx:id="commentTree" showRoot="false" VBox.vgrow="ALWAYS"/>
+    </VBox>
+    <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+        <Label text="Comment *"/>
+        <TextArea fx:id="textField" prefRowCount="8" wrapText="true"/>
+        <HBox spacing="8.0">
+            <Button text="Create" onAction="#createComment"/>
+            <Button text="Reply" onAction="#replyToComment"/>
+            <Button text="Update" onAction="#updateComment"/>
+            <Button text="Remove" onAction="#removeComment"/>
+            <Button text="Clear" onAction="#clearForm"/>
+        </HBox>
+    </VBox>
+</HBox>

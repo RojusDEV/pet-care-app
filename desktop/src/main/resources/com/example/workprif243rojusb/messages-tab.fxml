@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox spacing="10.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.workprif243rojusb.fxcontrollers.MessagesTab">
+    <padding>
+        <Insets top="10.0" right="10.0" bottom="10.0" left="10.0"/>
+    </padding>
+    <ListView fx:id="messageList" prefWidth="380.0"/>
+    <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+        <GridPane hgap="8.0" vgap="6.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="100.0"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            <Label text="Sender *" GridPane.rowIndex="0"/>
+            <ComboBox fx:id="senderField" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            <Label text="Receiver *" GridPane.rowIndex="1"/>
+            <ComboBox fx:id="receiverField" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            <Label text="Reservation" GridPane.rowIndex="2"/>
+            <ComboBox fx:id="reservationField" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+            <Label text="Title" GridPane.rowIndex="3"/>
+            <TextField fx:id="titleField" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+            <Label text="Message *" GridPane.rowIndex="4"/>
+            <TextArea fx:id="bodyField" prefRowCount="8" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+            <CheckBox fx:id="readCheck" text="Read" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+            <Label fx:id="infoLabel" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+        </GridPane>
+        <HBox spacing="8.0">
+            <Button text="Create" onAction="#createMessage"/>
+            <Button text="Update" onAction="#updateMessage"/>
+            <Button text="Delete" onAction="#deleteMessage"/>
+            <Button text="Clear" onAction="#clearForm"/>
+        </HBox>
+    </VBox>
+</HBox>

@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">AndroidCoursework</string>
+    <string name="company_unnamed">Kompanija be pavadinimo</string>
+    <string name="company_code_format">Įmonės kodas: %1$s</string>
+    <string name="login_btn">Log in!</string>
+    <string name="my_reservations">View Reservations</string>
+    <string name="reg_btn">Register</string>
+    <string name="logout">Log off</string>
+    <string name="login_failed">Prisijungti nepavyko. Patikrinkite prisijungimo duomenis.</string>
+    <string name="connection_failed">Nepavyko susisiekti su serveriu. Bandykite dar kartą.</string>
+    <string name="registration_success">Registracija sėkminga. Galite prisijungti.</string>
+    <string name="registration_failed">Registracija nepavyko. Galbūt toks vartotojo vardas jau užimtas.</string>
+    <string name="no_account">Neturite paskyros? Registruokitės</string>
+    <string name="hint_login_username">Prisijungimo vardas</string>
+    <string name="hint_login_password">Slaptažodis</string>
+    <string name="fill_all_fields">Užpildykite visus laukus</string>
+    <string name="passwords_dont_match">Slaptažodžiai nesutampa</string>
+</resources>
