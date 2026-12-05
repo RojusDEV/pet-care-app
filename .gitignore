@@ -9,3 +9,6 @@ build/
 local.properties
 .DS_Store
 .vscode/
+.env
+*.jks
+*.keystore
