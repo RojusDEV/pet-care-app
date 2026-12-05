@@ -9,7 +9,6 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
@@ -120,29 +119,11 @@ public class ReservationsTab {
         FxUtils.selectById(petField, r.getPet(), Pet::getId);
         FxUtils.selectById(serviceField, r.getService(), Service::getId);
         FxUtils.selectById(caregiverField, r.getCaregiver(), User::getId);
-        setDateTime(startDateField, startTimeField, r.getStartTime());
-        setDateTime(endDateField, endTimeField, r.getEndTime());
+        FxUtils.setDateTime(startDateField, startTimeField, r.getStartTime());
+        FxUtils.setDateTime(endDateField, endTimeField, r.getEndTime());
         priceField.setText(String.valueOf(r.getPrice()));
         statusField.setValue(r.getStatus());
         notesField.setText(r.getClientNotes());
-    }
-
-    private void setDateTime(DatePicker date, TextField time, LocalDateTime value) {
-        date.setValue(value == null ? null : value.toLocalDate());
-        time.setText(value == null ? "" : value.format(FxUtils.TIME));
-    }
-
-    private LocalDateTime readDateTime(DatePicker date, TextField time, String label, List<String> errors) {
-        if (date.getValue() == null) {
-            errors.add(label + " data privaloma.");
-            return null;
-        }
-        LocalTime t = FxUtils.parseTime(time.getText());
-        if (t == null) {
-            errors.add(label + " laikas turi būti formatu HH:mm (pvz. 09:30).");
-            return null;
-        }
-        return LocalDateTime.of(date.getValue(), t);
     }
 
     @FXML
@@ -171,8 +152,8 @@ public class ReservationsTab {
         if (service == null) errors.add("Pasirinkite paslaugą.");
         if (statusField.getValue() == null) errors.add("Pasirinkite būseną.");
 
-        LocalDateTime start = readDateTime(startDateField, startTimeField, "Pradžios", errors);
-        LocalDateTime end = readDateTime(endDateField, endTimeField, "Pabaigos", errors);
+        LocalDateTime start = FxUtils.readDateTime(startDateField, startTimeField, "Pradžios", errors);
+        LocalDateTime end = FxUtils.readDateTime(endDateField, endTimeField, "Pabaigos", errors);
         if (start != null && end != null && !end.isAfter(start)) errors.add("Pabaiga turi būti vėliau nei pradžia.");
 
         Double price = FxUtils.parseNumber(priceField.getText());

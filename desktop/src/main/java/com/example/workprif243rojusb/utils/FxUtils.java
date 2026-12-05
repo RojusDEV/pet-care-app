@@ -3,6 +3,8 @@ package com.example.workprif243rojusb.utils;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.TextField;
 
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -76,6 +78,24 @@ public class FxUtils {
         } catch (DateTimeParseException e) {
             return null;
         }
+    }
+
+    public static void setDateTime(DatePicker date, TextField time, LocalDateTime value) {
+        date.setValue(value == null ? null : value.toLocalDate());
+        time.setText(value == null ? "" : value.format(TIME));
+    }
+
+    public static LocalDateTime readDateTime(DatePicker date, TextField time, String label, List<String> errors) {
+        if (date.getValue() == null) {
+            errors.add(label + " data privaloma.");
+            return null;
+        }
+        LocalTime t = parseTime(time.getText());
+        if (t == null) {
+            errors.add(label + " laikas turi būti formatu HH:mm (pvz. 09:30).");
+            return null;
+        }
+        return LocalDateTime.of(date.getValue(), t);
     }
 
     public static Double parseNumber(String text) {

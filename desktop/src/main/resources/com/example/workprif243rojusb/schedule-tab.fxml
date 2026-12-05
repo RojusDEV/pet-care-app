@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox spacing="10.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.workprif243rojusb.fxcontrollers.ScheduleTab">
+    <padding>
+        <Insets top="10.0" right="10.0" bottom="10.0" left="10.0"/>
+    </padding>
+    <VBox spacing="6.0" prefWidth="360.0" HBox.hgrow="ALWAYS">
+        <Label text="Provider"/>
+        <ComboBox fx:id="providerField" maxWidth="Infinity" onAction="#loadSchedule"/>
+        <Label text="Work days"/>
+        <ListView fx:id="scheduleList" VBox.vgrow="ALWAYS"/>
+        <GridPane hgap="8.0" vgap="6.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="90.0"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            <Label text="Day *" GridPane.rowIndex="0"/>
+            <ComboBox fx:id="dayField" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            <Label text="Start *" GridPane.rowIndex="1"/>
+            <TextField fx:id="startField" promptText="HH:mm" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            <Label text="End *" GridPane.rowIndex="2"/>
+            <TextField fx:id="endField" promptText="HH:mm" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+            <Label text="Break start" GridPane.rowIndex="3"/>
+            <TextField fx:id="breakStartField" promptText="HH:mm" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+            <Label text="Break end" GridPane.rowIndex="4"/>
+            <TextField fx:id="breakEndField" promptText="HH:mm" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+            <Label text="Max pets *" GridPane.rowIndex="5"/>
+            <TextField fx:id="maxPetsField" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+        </GridPane>
+        <HBox spacing="8.0">
+            <Button text="Create" onAction="#createSchedule"/>
+            <Button text="Update" onAction="#updateSchedule"/>
+            <Button text="Delete" onAction="#deleteSchedule"/>
+            <Button text="Clear" onAction="#clearScheduleForm"/>
+        </HBox>
+    </VBox>
+    <VBox spacing="6.0" prefWidth="360.0" HBox.hgrow="ALWAYS">
+        <Label text="Time off"/>
+        <ListView fx:id="timeOffList" VBox.vgrow="ALWAYS"/>
+        <GridPane hgap="8.0" vgap="6.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="90.0"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            <Label text="Type *" GridPane.rowIndex="0"/>
+            <ComboBox fx:id="timeOffTypeField" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            <Label text="From *" GridPane.rowIndex="1"/>
+            <HBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <DatePicker fx:id="timeOffStartDateField" HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="timeOffStartTimeField" prefWidth="60.0" promptText="HH:mm"/>
+            </HBox>
+            <Label text="To *" GridPane.rowIndex="2"/>
+            <HBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                <DatePicker fx:id="timeOffEndDateField" HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="timeOffEndTimeField" prefWidth="60.0" promptText="HH:mm"/>
+            </HBox>
+            <Label text="Reason" GridPane.rowIndex="3"/>
+            <TextField fx:id="reasonField" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+        </GridPane>
+        <HBox spacing="8.0">
+            <Button text="Create" onAction="#createTimeOff"/>
+            <Button text="Delete" onAction="#deleteTimeOff"/>
+            <Button text="Clear" onAction="#clearTimeOffForm"/>
+        </HBox>
+    </VBox>
+    <VBox spacing="6.0" prefWidth="240.0">
+        <Label text="Free slots"/>
+        <DatePicker fx:id="freeDateField" maxWidth="Infinity" onAction="#loadFreeSlots"/>
+        <ListView fx:id="freeSlotList" VBox.vgrow="ALWAYS"/>
+    </VBox>
+</HBox>

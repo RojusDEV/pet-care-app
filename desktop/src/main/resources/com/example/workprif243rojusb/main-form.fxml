@@ -94,6 +94,11 @@
                         <fx:include fx:id="commentsView" source="comments-tab.fxml" />
                     </content>
                 </Tab>
+                <Tab fx:id="scheduleTab" onSelectionChanged="#loadInfo" text="Schedule">
+                    <content>
+                        <fx:include fx:id="scheduleView" source="schedule-tab.fxml" />
+                    </content>
+                </Tab>
             </tabs>
         </TabPane>
     </children>

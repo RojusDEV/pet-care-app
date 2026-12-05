@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 @Getter
 @Setter
@@ -26,4 +27,11 @@ public class TimeOff {
     private LocalDateTime startTime;
     private LocalDateTime endTime;
     private String reason;
+
+    @Override
+    public String toString() {
+        DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+        String text = type + " " + startTime.format(format) + " - " + endTime.format(format);
+        return reason == null || reason.isBlank() ? text : text + " (" + reason + ")";
+    }
 }

@@ -55,6 +55,8 @@ public class MainForm implements Initializable {
     public MessagesTab messagesViewController;
     public Tab commentsTab;
     public CommentsTab commentsViewController;
+    public Tab scheduleTab;
+    public ScheduleTab scheduleViewController;
     public Button updateBtn;
     public Button createBtn;
     public Button deleteBtn;
@@ -89,6 +91,7 @@ public class MainForm implements Initializable {
         commentsViewController.setCurrentUser(user);
         reservationsViewController.setCurrentUser(user);
         messagesViewController.setCurrentUser(user);
+        scheduleViewController.setCurrentUser(user);
         if (!user.isAdmin()) {
             userTab.getTabPane().getTabs().removeAll(userTab, petsTab);
         }
@@ -288,6 +291,7 @@ public class MainForm implements Initializable {
         if (isSelected(reservationsTab)) reservationsViewController.refresh();
         if (isSelected(messagesTab)) messagesViewController.refresh();
         if (isSelected(commentsTab)) commentsViewController.refresh();
+        if (isSelected(scheduleTab)) scheduleViewController.refresh();
         if (isSelected(servicesTab)) {
             serviceCompanyFilterSelect.getItems().setAll(genericHibernate.getAll(Company.class));
             allEmployees = genericHibernate.getAll(Employee.class);
