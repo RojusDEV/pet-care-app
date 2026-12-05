@@ -76,6 +76,28 @@ public class CustomHibernate extends GenericHibernate {
                 List.of(cb.equal(root.get("provider").get("id"), provider.getId())));
     }
 
+    public List<WorkSchedule> getSchedulesByProvider(User provider) {
+        return findWhere(WorkSchedule.class, (cb, root) ->
+                List.of(cb.equal(root.get("provider").get("id"), provider.getId())));
+    }
+
+    public List<TimeOff> getTimeOffsByProvider(User provider) {
+        return findWhere(TimeOff.class, (cb, root) ->
+                List.of(cb.equal(root.get("provider").get("id"), provider.getId())));
+    }
+
+    public List<Reservation> getReservationsOfProvider(User provider) {
+        if (provider instanceof Employee) {
+            return findWhere(Reservation.class, (cb, root) ->
+                    List.of(cb.equal(root.get("caregiver").get("id"), provider.getId())));
+        }
+        if (provider instanceof Company) {
+            return findWhere(Reservation.class, (cb, root) ->
+                    List.of(cb.equal(root.get("service").get("company").get("id"), provider.getId())));
+        }
+        return new ArrayList<>();
+    }
+
     public List<Message> getPlainMessages() {
         return findWhere(Message.class, (cb, root) ->
                 List.of(cb.equal(root.type(), Message.class)));
