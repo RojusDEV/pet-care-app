@@ -5,7 +5,7 @@
     <string name="login_btn">Log in!</string>
     <string name="my_reservations">View Reservations</string>
     <string name="reg_btn">Register</string>
-    <string name="logout">Log off</string>
+    <string name="logout">Atsijungti</string>
     <string name="login_failed">Prisijungti nepavyko. Patikrinkite prisijungimo duomenis.</string>
     <string name="connection_failed">Nepavyko susisiekti su serveriu. Bandykite dar kartą.</string>
     <string name="registration_success">Registracija sėkminga. Galite prisijungti.</string>

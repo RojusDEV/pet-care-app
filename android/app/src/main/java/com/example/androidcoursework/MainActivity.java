@@ -123,7 +123,8 @@ public class MainActivity extends AppCompatActivity {
         finish();
     }
 
-    public void loadUserReservations(View view) {
-
+    public void logout(View view) {
+        new SessionManager(this).clearSession();
+        openLogin();
     }
 }
