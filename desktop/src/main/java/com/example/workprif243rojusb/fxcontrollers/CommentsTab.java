@@ -9,6 +9,7 @@ import com.example.workprif243rojusb.model.User;
 import com.example.workprif243rojusb.utils.FxUtils;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
 import java.util.HashMap;
@@ -24,6 +25,7 @@ public class CommentsTab {
     @FXML private TextArea textField;
 
     private final CustomHibernate hibernate = new CustomHibernate(HelloApplication.entityManagerFactory);
+    @Setter
     private User currentUser;
 
     @FXML
@@ -35,10 +37,6 @@ public class CommentsTab {
                         textField.setText(newItem.getValue().getText());
                     }
                 });
-    }
-
-    public void setCurrentUser(User user) {
-        currentUser = user;
     }
 
     public void refresh() {

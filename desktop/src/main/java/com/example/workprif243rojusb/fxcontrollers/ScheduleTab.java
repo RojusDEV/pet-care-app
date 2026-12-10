@@ -7,6 +7,7 @@ import com.example.workprif243rojusb.utils.FxUtils;
 import com.example.workprif243rojusb.utils.ScheduleUtils;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import lombok.Setter;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
@@ -31,6 +32,7 @@ public class ScheduleTab {
 
     private final CustomHibernate hibernate = new CustomHibernate(HelloApplication.entityManagerFactory);
     private final ScheduleUtils scheduleUtils = new ScheduleUtils(hibernate);
+    @Setter
     private User currentUser;
 
     @FXML
@@ -49,10 +51,6 @@ public class ScheduleTab {
                 .addListener((obs, oldTimeOff, newTimeOff) -> {
                     if (newTimeOff != null) fillTimeOffForm(newTimeOff);
                 });
-    }
-
-    public void setCurrentUser(User user) {
-        currentUser = user;
     }
 
     public void refresh() {
