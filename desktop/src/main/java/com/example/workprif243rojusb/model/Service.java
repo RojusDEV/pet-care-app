@@ -46,6 +46,15 @@ public class Service {
     @Column(name = "species")
     private Set<PetSpecies> petSpecies = new HashSet<>();
 
+    @ElementCollection(fetch = FetchType.EAGER)
+    @Enumerated(EnumType.STRING)
+    @CollectionTable(name = "service_pet_size", joinColumns = @JoinColumn(name = "service_id"))
+    @Column(name = "size")
+    private Set<PetSize> petSizes = new HashSet<>();
+
+    @Enumerated(EnumType.STRING)
+    private ServiceLocation location;
+
     public Service(int id) {
         this.id = id;
     }

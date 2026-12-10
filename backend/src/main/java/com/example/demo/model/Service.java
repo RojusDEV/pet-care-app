@@ -21,15 +21,21 @@ public class Service {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+
     private String title;
     private String description;
+
     @Enumerated(EnumType.STRING)
     private ServiceType serviceType;
+
     private float price;
+
     @Enumerated(EnumType.STRING)
     private ServiceDuration serviceDuration;
+
     private boolean temporarilyUnavailable = false;
     private boolean inactive = false;
+
     @ManyToOne
     @JoinColumn(name = "company_id")
     private Company company;
@@ -46,6 +52,22 @@ public class Service {
     @Column(name = "species")
     private Set<PetSpecies> petSpecies = new HashSet<>();
 
+    @ElementCollection(fetch = FetchType.EAGER)
+    @Enumerated(EnumType.STRING)
+    @CollectionTable(name = "service_pet_size", joinColumns = @JoinColumn(name = "service_id"))
+    @Column(name = "size")
+    private Set<PetSize> petSizes = new HashSet<>();
+
+    @Enumerated(EnumType.STRING)
+    private ServiceLocation location;
+
+    @Transient
+    private Double rating;
+
+    @Transient
+    private long reservationCount;
+
+
     public Service(int id) {
         this.id = id;
     }
@@ -56,6 +78,8 @@ public class Service {
         this.serviceType = serviceType;
         this.price = price;
     }
+
+
 
     @Override
     public String toString() {
