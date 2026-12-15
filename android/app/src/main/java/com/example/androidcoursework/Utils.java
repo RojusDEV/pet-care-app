@@ -29,8 +29,6 @@ public class Utils {
         httpURLConnection.setRequestProperty("Accept", "application/json");
         httpURLConnection.setDoInput(true);
 
-        // setDoOutput(true) ant Android'o paverčia GET užklausą į POST,
-        // todėl jį įjungiam tik tada, kai tikrai siunčiam body.
         if (requestBody != null) {
             httpURLConnection.setDoOutput(true);
             OutputStream outputStream = httpURLConnection.getOutputStream();
@@ -43,7 +41,7 @@ public class Utils {
         int code = httpURLConnection.getResponseCode();
         System.out.println("Response code: " + code);
 
-        if (code >= 200 && code < 300) { // 200 OK, 201 Created ir t.t.
+        if (code >= 200 && code < 300) {
             BufferedReader in = new BufferedReader(new InputStreamReader(httpURLConnection.getInputStream()));
             String line;
             StringBuffer response = new StringBuffer();

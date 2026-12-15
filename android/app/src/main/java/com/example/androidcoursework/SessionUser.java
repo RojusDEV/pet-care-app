@@ -1,6 +1,5 @@
 package com.example.androidcoursework;
 
-/** User information kept in memory for the current session. Never store a password here. */
 public final class SessionUser {
     private final String login;
     private final int id;

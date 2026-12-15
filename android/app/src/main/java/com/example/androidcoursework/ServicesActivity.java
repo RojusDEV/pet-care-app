@@ -68,7 +68,6 @@ public class ServicesActivity extends AppCompatActivity {
     @Override
     protected void onPostCreate(Bundle savedInstanceState) {
         super.onPostCreate(savedInstanceState);
-        // Field values are already restored here (e.g. after screen rotation)
         search(null);
     }
 
@@ -136,7 +135,6 @@ public class ServicesActivity extends AppCompatActivity {
             addParam(url, "availableOnly", "true");
         }
 
-        // Set when the screen is opened by tapping a company in MainActivity
         int companyId = getIntent().getIntExtra("company_id", 0);
         if (companyId > 0) {
             addParam(url, "companyId", String.valueOf(companyId));
@@ -145,14 +143,12 @@ public class ServicesActivity extends AppCompatActivity {
         return url.build().toString();
     }
 
-    // Empty filters are not sent, so the backend ignores them
     private void addParam(Uri.Builder url, String name, String value) {
         if (!value.isEmpty()) {
             url.appendQueryParameter(name, value);
         }
     }
 
-    // Returns the backend value for the selected label, or an empty string for "Visi"
     private String getSelected(int spinnerId, int valuesArray) {
         Spinner spinner = findViewById(spinnerId);
         return getResources().getStringArray(valuesArray)[spinner.getSelectedItemPosition()];
@@ -166,7 +162,6 @@ public class ServicesActivity extends AppCompatActivity {
     public void pickDateTime(View view) {
         LocalDateTime initial = selectedDateTime != null ? selectedDateTime : LocalDateTime.now();
 
-        // Month is 0-11 in DatePickerDialog, but 1-12 in LocalDateTime
         DatePickerDialog dateDialog = new DatePickerDialog(this, (picker, year, month, day) ->
                 new TimePickerDialog(this, (timePicker, hour, minute) ->
                         setDateTime(LocalDateTime.of(year, month + 1, day, hour, minute)),

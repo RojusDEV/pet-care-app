@@ -113,7 +113,6 @@
                 <configuration>
                     <source>21</source>
                     <target>21</target>
-                    <!-- Su module-info.java Lombok processor'ius neaptinkamas automatiškai -->
                     <annotationProcessorPaths>
                         <path>
                             <groupId>org.projectlombok</groupId>

@@ -24,7 +24,6 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Tipas -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -47,7 +46,6 @@
                     android:minHeight="48dp" />
             </LinearLayout>
 
-            <!-- Rūšis -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -70,7 +68,6 @@
                     android:minHeight="48dp" />
             </LinearLayout>
 
-            <!-- Dydis -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -93,7 +90,6 @@
                     android:minHeight="48dp" />
             </LinearLayout>
 
-            <!-- Trukmė -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -116,7 +112,6 @@
                     android:minHeight="48dp" />
             </LinearLayout>
 
-            <!-- Vieta -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -139,7 +134,6 @@
                     android:minHeight="48dp" />
             </LinearLayout>
 
-            <!-- Kaina -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -178,7 +172,6 @@
                     android:minHeight="48dp" />
             </LinearLayout>
 
-            <!-- Miestas -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -202,7 +195,6 @@
                     android:minHeight="48dp" />
             </LinearLayout>
 
-            <!-- Įvertinimas -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -226,7 +218,6 @@
                     android:minHeight="48dp" />
             </LinearLayout>
 
-            <!-- Data -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -256,7 +247,6 @@
                 android:layout_height="wrap_content"
                 android:text="@string/filter_available_only" />
 
-            <!-- Rikiavimas -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

@@ -21,7 +21,6 @@ public class CompanyAdapter extends ArrayAdapter<Company> {
 
     @Override
     public View getView(int position, View convertView, ViewGroup parent) {
-        // Pakartotinai panaudojame eilutę, kai vartotojas slenka per sąrašą.
         if (convertView == null) {
             convertView = LayoutInflater.from(getContext())
                     .inflate(R.layout.company_unit_component, parent, false);
@@ -49,7 +48,6 @@ public class CompanyAdapter extends ArrayAdapter<Company> {
     }
 
     private void setOptionalText(TextView view, String text) {
-        // Paslepiame neužpildytą lauką ir atkuriame matomumą kitai kompanijai.
         view.setText(text);
         view.setVisibility(isEmpty(text) ? View.GONE : View.VISIBLE);
     }

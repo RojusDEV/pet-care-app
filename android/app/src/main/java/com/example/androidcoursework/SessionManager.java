@@ -34,7 +34,6 @@ public class SessionManager {
             return false;
         }
 
-        // Išsaugome tik vartotojo duomenis, o slaptažodžio į įrenginį neįrašome.
         user.setPassword(null);
         preferences.edit().putString(KEY_USER, gson.toJson(user)).apply();
         return true;
@@ -57,7 +56,6 @@ public class SessionManager {
             User user = gson.fromJson(json, User.class);
             return user != null && user.getId() > 0 ? user : null;
         } catch (JsonParseException | DateTimeParseException e) {
-            // Netinkami sesijos duomenys reiškia, kad reikia prisijungti iš naujo.
             return null;
         }
     }

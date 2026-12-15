@@ -28,5 +28,5 @@ public class ServiceSearchFilter {
     private ServiceLocation location;
     private Boolean availableOnly;
     private Integer companyId;
-    private String sort; // Sort by "price" or "rating" or "popularity"
+    private String sort;
 }
