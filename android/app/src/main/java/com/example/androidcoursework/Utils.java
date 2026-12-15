@@ -17,6 +17,7 @@ public class Utils {
     public static final String GET_EMPLOYEE = HOME_URL + "users/employeeById/";
     public static final String GET_COMPANIES = HOME_URL + "users/allCompanies";
     public static final String CREATE_USER_URL = HOME_URL + "users/createUser";
+    public static final String SEARCH_SERVICES_URL = HOME_URL + "services/search";
 
     public static String sendRequest(String requestUrl, String requestBody, String requestMethod) throws IOException {
         URL url = new URL(requestUrl);

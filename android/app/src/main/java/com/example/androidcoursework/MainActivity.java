@@ -1,17 +1,12 @@
 package com.example.androidcoursework;
 
-import static com.example.androidcoursework.Utils.GET_CLIENT;
 import static com.example.androidcoursework.Utils.GET_COMPANIES;
-import static com.example.androidcoursework.Utils.GET_EMPLOYEE;
-import static com.example.androidcoursework.Utils.VALIDATE_USER_URL;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
 import android.widget.ListView;
 import android.widget.Toast;
 
@@ -43,6 +38,7 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_main);
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -53,6 +49,7 @@ public class MainActivity extends AppCompatActivity {
 
         GsonBuilder build = new GsonBuilder();
         build.registerTypeAdapter(LocalDateTime.class, new LocalDateTimeAdapter());
+
         Gson gson = build.setPrettyPrinting().create();
         User currentUser = gson.fromJson(intent.getStringExtra("userResponse"), User.class);
         userId = currentUser.getId();
@@ -98,22 +95,11 @@ public class MainActivity extends AppCompatActivity {
 
 
         });
+    }
 
-
-//        executor.execute(() -> {
-//            try {
-//                String responseC = Utils.sendRequest(GET_CLIENT+userId, null, "GET");
-//                String responseE = Utils.sendRequest(GET_EMPLOYEE+userId, null, "GET");
-//
-//                handler.post(() -> {
-//                    if () {
-//
-//                    }
-//                });
-//            } catch (IOException e) {
-//                handler.post(() -> Toast.makeText(LoginActivity.this, R.string.connection_failed, Toast.LENGTH_SHORT).show());
-//            }
-//        });
+    public void openServiceSearch(View view) {
+        Intent intent = new Intent(this, ServicesActivity.class);
+        startActivity(intent);
     }
 
     private void openLogin() {

@@ -15,4 +15,30 @@
     <string name="hint_login_password">Slaptažodis</string>
     <string name="fill_all_fields">Užpildykite visus laukus</string>
     <string name="passwords_dont_match">Slaptažodžiai nesutampa</string>
+    <string name="search_services">Ieškoti paslaugų</string>
+    <string name="filter_type">Tipas</string>
+    <string name="hint_from">nuo</string>
+    <string name="hint_to">iki</string>
+    <string name="range_separator">–</string>
+    <string name="pick_date_time">Pasirinkti laiką</string>
+    <string name="clear">Išvalyti</string>
+    <string name="filter_available_only">Tik prieinamos</string>
+    <string name="sort_by">Rikiuoti</string>
+    <string name="no_services_found">Paslaugų nerasta</string>
+    <string name="search_failed">Paieška nepavyko. Patikrinkite filtrus.</string>
+    <string name="service_price_format">%1$.2f €</string>
+    <string name="service_rating_format">★ %1$.1f</string>
+    <string name="no_rating">Nėra įvertinimų</string>
+    <string name="reservation_count_format">Rezervacijos: %1$d</string>
+    <string name="filter_breed">Rūšis</string>
+    <string name="filter_size">Dydis</string>
+    <string name="filter_duration">Trukmė</string>
+    <string name="filter_location">Vieta</string>
+    <string name="filter_price">Kaina</string>
+    <string name="filter_city">Miestas</string>
+    <string name="filter_rating">Įvertinimas nuo</string>
+    <string name="filter_date">Data</string>
+    <string name="sort_by_price">Pagal kainą</string>
+    <string name="search_button">Ieškoti</string>
+
 </resources>

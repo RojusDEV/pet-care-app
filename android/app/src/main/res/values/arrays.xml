@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Labels and values must stay in the same order -->
+    <string-array name="service_type_labels">
+        <item>Visi</item>
+        <item>Sveikatos patikra</item>
+        <item>Kirpimas ir priežiūra</item>
+        <item>Veterinarijos paslaugos</item>
+    </string-array>
+    <string-array name="service_type_values" translatable="false">
+        <item />
+        <item>MED_CHECKUP</item>
+        <item>GROOMING_SERVICE</item>
+        <item>VETERINARY_SERVICE</item>
+    </string-array>
+
+    <string-array name="pet_species_labels">
+        <item>Visi</item>
+        <item>Šuo</item>
+        <item>Katė</item>
+        <item>Paukštis</item>
+        <item>Triušis</item>
+        <item>Graužikas</item>
+        <item>Roplys</item>
+        <item>Kita</item>
+    </string-array>
+    <string-array name="pet_species_values" translatable="false">
+        <item />
+        <item>DOG</item>
+        <item>CAT</item>
+        <item>BIRD</item>
+        <item>RABBIT</item>
+        <item>RODENT</item>
+        <item>REPTILE</item>
+        <item>OTHER</item>
+    </string-array>
+
+    <string-array name="pet_size_labels">
+        <item>Visi</item>
+        <item>Mažas</item>
+        <item>Vidutinis</item>
+        <item>Didelis</item>
+        <item>Labai didelis</item>
+    </string-array>
+    <string-array name="pet_size_values" translatable="false">
+        <item />
+        <item>SMALL</item>
+        <item>MEDIUM</item>
+        <item>LARGE</item>
+        <item>EXTRA_LARGE</item>
+    </string-array>
+
+    <string-array name="service_duration_labels">
+        <item>Visi</item>
+        <item>15 min</item>
+        <item>30 min</item>
+        <item>45 min</item>
+        <item>60 min</item>
+        <item>75 min</item>
+    </string-array>
+    <string-array name="service_duration_values" translatable="false">
+        <item />
+        <item>MIN_15</item>
+        <item>MIN_30</item>
+        <item>MIN_45</item>
+        <item>MIN_60</item>
+        <item>MIN_75</item>
+    </string-array>
+
+    <string-array name="service_location_labels">
+        <item>Visi</item>
+        <item>Pas teikėją</item>
+        <item>Kliento namuose</item>
+    </string-array>
+    <string-array name="service_location_values" translatable="false">
+        <item />
+        <item>AT_PROVIDER</item>
+        <item>AT_CLIENT_HOME</item>
+    </string-array>
+
+    <string-array name="sort_labels">
+        <item>@string/sort_by_price</item>
+        <item>Pagal įvertinimą</item>
+        <item>Pagal populiarumą</item>
+    </string-array>
+    <string-array name="sort_values" translatable="false">
+        <item>price</item>
+        <item>rating</item>
+        <item>popularity</item>
+    </string-array>
+</resources>

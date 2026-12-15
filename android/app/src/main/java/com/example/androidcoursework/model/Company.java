@@ -9,6 +9,7 @@ public class Company extends User {
     private String website;
     private String companyCode;
     private String description;
+    private Address address;
 
 
 }
