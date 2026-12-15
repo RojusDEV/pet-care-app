@@ -123,14 +123,12 @@ public class CustomHibernate extends GenericHibernate {
         }
     }
 
-    // DB saugomas tik BCrypt hash, todėl ieškom pagal vardą, o slaptažodį tikrinam BCrypt.checkpw
     public User getUserByCredentials(String login, String psw) {
         User user = getUserByUsername(login);
         if (user == null || !PasswordUtils.matches(psw, user.getPassword())) {
             return null;
         }
         if (!PasswordUtils.isHashed(user.getPassword())) {
-            // senas neužšifruotas slaptažodis - perrašom hash'u
             user.setPassword(PasswordUtils.hash(psw));
             update(user);
         }
