@@ -8,6 +8,7 @@ import com.example.workprif243rojusb.utils.FxUtils;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -32,6 +33,7 @@ public class ReservationsTab {
 
     private final CustomHibernate hibernate = new CustomHibernate(HelloApplication.entityManagerFactory);
     private List<Employee> allEmployees = new ArrayList<>();
+    @Setter
     private User currentUser;
 
     @FXML
@@ -57,10 +59,6 @@ public class ReservationsTab {
 
     private void column(TableColumn<Reservation, String> col, Function<Reservation, Object> value) {
         col.setCellValueFactory(c -> new SimpleStringProperty(FxUtils.text(value.apply(c.getValue()))));
-    }
-
-    public void setCurrentUser(User user) {
-        currentUser = user;
     }
 
     public void refresh() {
@@ -165,6 +163,9 @@ public class ReservationsTab {
         if (creating && service != null && pet != null && !service.getPetSpecies().isEmpty()
                 && !service.getPetSpecies().contains(pet.getSpecies())) errors.add("Ši paslauga augintinio rūšiai neteikiama.");
         if (creating && pet != null && !pet.isActive()) errors.add("Augintinis pažymėtas kaip neaktyvus.");
+
+
+
 
         if (FxUtils.showErrorsIfAny(errors)) return false;
 

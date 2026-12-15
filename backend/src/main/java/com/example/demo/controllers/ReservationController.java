@@ -116,6 +116,9 @@ public class ReservationController {
     @PatchMapping("/{id}/status")
     public Reservation changeStatus(@PathVariable int id, @RequestParam ReservationStatus status, @RequestParam int userId) {
         Reservation reservation = findVisibleOrThrow(id, userId);
+        if (status != reservation.getStatus() && !reservation.getStatus().canChangeTo(status)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Status " + reservation.getStatus() + " cannot change to " + status);
+        }
         reservation.setStatus(status);
         reservation.setDateModified(LocalDateTime.now());
         return reservationRepo.save(reservation);
