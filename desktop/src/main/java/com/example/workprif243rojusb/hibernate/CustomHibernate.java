@@ -1,6 +1,7 @@
 package com.example.workprif243rojusb.hibernate;
 
 import com.example.workprif243rojusb.model.*;
+import com.example.workprif243rojusb.model.enums.*;
 import com.example.workprif243rojusb.utils.PasswordUtils;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
@@ -23,8 +24,6 @@ public class CustomHibernate extends GenericHibernate {
         return getAll(User.class);
     }
 
-    // Client.petList ir myReservations yra LAZY - uždarius EntityManager jų skaityti nebegalima.
-    // Todėl kliento augintinius/rezervacijas gaunam atskira užklausa.
     public List<Pet> getPetsByOwner(Client owner) {
         EntityManager em = entityManagerFactory.createEntityManager();
         try {

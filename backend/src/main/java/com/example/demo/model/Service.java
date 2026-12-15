@@ -1,5 +1,11 @@
 package com.example.demo.model;
 
+import com.example.demo.model.enums.ServiceType;
+import com.example.demo.model.enums.ServiceLocation;
+import com.example.demo.model.enums.ServiceDuration;
+import com.example.demo.model.enums.PetSpecies;
+import com.example.demo.model.enums.PetSize;
+
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

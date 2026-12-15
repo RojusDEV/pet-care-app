@@ -3,6 +3,7 @@ package com.example.workprif243rojusb.fxcontrollers;
 import com.example.workprif243rojusb.HelloApplication;
 import com.example.workprif243rojusb.hibernate.CustomHibernate;
 import com.example.workprif243rojusb.model.*;
+import com.example.workprif243rojusb.model.enums.*;
 import com.example.workprif243rojusb.utils.FxUtils;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;

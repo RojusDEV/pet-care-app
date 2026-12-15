@@ -4,6 +4,7 @@ import com.example.workprif243rojusb.HelloApplication;
 import com.example.workprif243rojusb.hibernate.CustomHibernate;
 import com.example.workprif243rojusb.hibernate.GenericHibernate;
 import com.example.workprif243rojusb.model.*;
+import com.example.workprif243rojusb.model.enums.*;
 import com.example.workprif243rojusb.utils.FxUtils;
 import javafx.event.ActionEvent;
 import javafx.fxml.Initializable;

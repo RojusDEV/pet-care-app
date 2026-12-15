@@ -1,5 +1,6 @@
 package com.example.workprif243rojusb.model;
 
+import com.example.workprif243rojusb.model.enums.*;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

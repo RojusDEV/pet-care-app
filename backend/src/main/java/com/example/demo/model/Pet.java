@@ -1,5 +1,8 @@
 package com.example.demo.model;
 
+import com.example.demo.model.enums.PetSpecies;
+import com.example.demo.model.enums.PetSize;
+
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

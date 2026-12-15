@@ -20,4 +20,6 @@ module com.example.workprif243rojusb {
     exports com.example.workprif243rojusb.fxcontrollers;
     opens com.example.workprif243rojusb.model to javafx.fxml, org.hibernate.orm.core, javafx.base, jakarta.persistence;
     exports com.example.workprif243rojusb.model;
+    opens com.example.workprif243rojusb.model.enums to javafx.fxml, org.hibernate.orm.core, javafx.base, jakarta.persistence;
+    exports com.example.workprif243rojusb.model.enums;
 }

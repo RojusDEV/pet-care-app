@@ -5,7 +5,7 @@ import com.example.demo.model.Company;
 import com.example.demo.model.Employee;
 import com.example.demo.model.Pet;
 import com.example.demo.model.Reservation;
-import com.example.demo.model.ReservationStatus;
+import com.example.demo.model.enums.ReservationStatus;
 import com.example.demo.model.Service;
 import com.example.demo.model.User;
 import com.example.demo.repos.ClientRepo;

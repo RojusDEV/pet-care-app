@@ -2,6 +2,7 @@ package com.example.workprif243rojusb.utils;
 
 import com.example.workprif243rojusb.hibernate.CustomHibernate;
 import com.example.workprif243rojusb.model.*;
+import com.example.workprif243rojusb.model.enums.*;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
@@ -21,6 +22,7 @@ public class ScheduleUtils {
     public List<String> getFreeSlots(User provider, LocalDate date) {
         List<String> freeSlots = new ArrayList<>();
         WorkSchedule schedule = findScheduleForDay(provider, date.getDayOfWeek());
+
         if (schedule == null) {
             return freeSlots;
         }
