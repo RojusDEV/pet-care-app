@@ -56,6 +56,8 @@ public class Reservation {
     @Column(length = 2000)
     private String performedActions;
     private boolean fed;
+    private LocalDateTime actualStart;
+    private LocalDateTime actualEnd;
 
     @JsonIgnore
     @OneToMany(mappedBy = "reservation", cascade = CascadeType.ALL, orphanRemoval = true)

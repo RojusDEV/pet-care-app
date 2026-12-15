@@ -67,6 +67,11 @@
                         <fx:include fx:id="scheduleView" source="schedule-tab.fxml" />
                     </content>
                 </Tab>
+                <Tab fx:id="reviewsTab" onSelectionChanged="#loadInfo" text="Reviews">
+                    <content>
+                        <fx:include fx:id="reviewsView" source="reviews-tab.fxml" />
+                    </content>
+                </Tab>
             </tabs>
         </TabPane>
     </children>

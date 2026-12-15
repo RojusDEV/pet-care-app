@@ -20,7 +20,7 @@ public class ReservationsTab {
     @FXML private ComboBox<Client> clientFilter;
     @FXML private ComboBox<ReservationStatus> statusFilter;
     @FXML private TableView<Reservation> reservationTable;
-    @FXML private TableColumn<Reservation, String> idCol, clientCol, petCol, serviceCol, caregiverCol, startCol, endCol, priceCol, statusCol;
+    @FXML private TableColumn<Reservation, String> idCol, clientCol, petCol, serviceCol, caregiverCol, startCol, endCol, priceCol, statusCol, actualStartCol, actualEndCol;
 
     @FXML private ComboBox<Client> clientField;
     @FXML private ComboBox<Pet> petField;
@@ -51,6 +51,8 @@ public class ReservationsTab {
         column(endCol, Reservation::getEndTime);
         column(priceCol, r -> String.format("%.2f", r.getPrice()));
         column(statusCol, Reservation::getStatus);
+        column(actualStartCol, Reservation::getActualStart);
+        column(actualEndCol, Reservation::getActualEnd);
 
         clientField.valueProperty().addListener((obs, old, client) -> loadPetsOf(client));
         serviceField.valueProperty().addListener((obs, old, service) -> loadCaregiversOf(service));
@@ -164,10 +166,16 @@ public class ReservationsTab {
                 && !service.getPetSpecies().contains(pet.getSpecies())) errors.add("Ši paslauga augintinio rūšiai neteikiama.");
         if (creating && pet != null && !pet.isActive()) errors.add("Augintinis pažymėtas kaip neaktyvus.");
 
-
-
+        ReservationStatus status = statusField.getValue();
+        if (creating && status != null && status != ReservationStatus.CREATED) errors.add("Nauja rezervacija turi būti CREATED būsenos.");
+        if (!creating && status != null && status != reservation.getStatus() && !reservation.getStatus().canChangeTo(status)) {
+            errors.add("Būsenos " + reservation.getStatus() + " negalima pakeisti į " + status + ".");
+        }
 
         if (FxUtils.showErrorsIfAny(errors)) return false;
+
+        if (status != reservation.getStatus() && status == ReservationStatus.IN_PROGRESS) reservation.setActualStart(LocalDateTime.now());
+        if (status != reservation.getStatus() && status == ReservationStatus.COMPLETED) reservation.setActualEnd(LocalDateTime.now());
 
         reservation.setClient(client);
         reservation.setPet(pet);

@@ -119,6 +119,8 @@ public class ReservationController {
         if (status != reservation.getStatus() && !reservation.getStatus().canChangeTo(status)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Status " + reservation.getStatus() + " cannot change to " + status);
         }
+        if (status != reservation.getStatus() && status == ReservationStatus.IN_PROGRESS) reservation.setActualStart(LocalDateTime.now());
+        if (status != reservation.getStatus() && status == ReservationStatus.COMPLETED) reservation.setActualEnd(LocalDateTime.now());
         reservation.setStatus(status);
         reservation.setDateModified(LocalDateTime.now());
         return reservationRepo.save(reservation);

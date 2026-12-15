@@ -26,6 +26,8 @@
                 <TableColumn fx:id="endCol" prefWidth="110.0" text="End"/>
                 <TableColumn fx:id="priceCol" prefWidth="60.0" text="Price"/>
                 <TableColumn fx:id="statusCol" prefWidth="90.0" text="Status"/>
+                <TableColumn fx:id="actualStartCol" prefWidth="110.0" text="Actual start"/>
+                <TableColumn fx:id="actualEndCol" prefWidth="110.0" text="Actual end"/>
             </columns>
         </TableView>
     </VBox>

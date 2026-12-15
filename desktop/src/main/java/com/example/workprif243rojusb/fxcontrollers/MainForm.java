@@ -43,6 +43,8 @@ public class MainForm implements Initializable {
     public CommentsTab commentsViewController;
     public Tab scheduleTab;
     public ScheduleTab scheduleViewController;
+    public Tab reviewsTab;
+    public ReviewsTab reviewsViewController;
     public Button updateBtn;
     public Button createBtn;
     public Button deleteBtn;
@@ -57,7 +59,7 @@ public class MainForm implements Initializable {
         messagesViewController.setCurrentUser(user);
         scheduleViewController.setCurrentUser(user);
         if (!user.isAdmin()) {
-            userTab.getTabPane().getTabs().removeAll(userTab, petsTab);
+            userTab.getTabPane().getTabs().removeAll(userTab, petsTab, reviewsTab);
         }
         loadInfo();
     }
@@ -76,6 +78,7 @@ public class MainForm implements Initializable {
         if (isSelected(messagesTab)) messagesViewController.refresh();
         if (isSelected(commentsTab)) commentsViewController.refresh();
         if (isSelected(scheduleTab)) scheduleViewController.refresh();
+        if (isSelected(reviewsTab)) reviewsViewController.refresh();
     }
 
     private boolean isSelected(Tab tab) {
