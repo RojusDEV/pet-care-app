@@ -85,8 +85,6 @@ public class Service {
         this.price = price;
     }
 
-
-
     @Override
     public String toString() {
         return id + ":" + title + (inactive ? " (neaktyvi)" : "");

@@ -64,7 +64,6 @@ public class UserController {
         return user;
     }
 
-    // Android registracija - gyvūno savininkas (Client)
     @PostMapping(value = "/createUser")
     public ResponseEntity<Client> createUser(@RequestBody Client client) {
         if (client.getUsername() == null || client.getUsername().isBlank()

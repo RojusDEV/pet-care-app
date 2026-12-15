@@ -144,7 +144,7 @@ public class CustomHibernate extends GenericHibernate {
             query.select(root).where(cb.equal(root.get("username"), login));
             return em.createQuery(query).getSingleResult();
         } catch (NoResultException e) {
-            return null; // tokio vartotojo nėra - tai ne klaida
+            return null;
         } catch (Exception e) {
             e.printStackTrace();
             return null;
