@@ -9,7 +9,7 @@ import com.example.demo.repos.UserRepo;
 import com.example.demo.security.AccessCheck;
 import com.example.demo.security.PasswordUtils;
 import com.google.gson.Gson;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -20,19 +20,14 @@ import java.util.Properties;
 
 @RestController
 @RequestMapping(path = "/users")
+@RequiredArgsConstructor
 public class UserController {
-    @Autowired
-    private UserRepo userRepo;
-    @Autowired
-    private ClientRepo clientRepo;
-    @Autowired
-    private EmployeeRepo employeeRepo;
-    @Autowired
-    private CompanyRepo companyRepo;
-    @Autowired
-    private PetRepo petRepo;
-    @Autowired
-    private AccessCheck accessCheck;
+    private final UserRepo userRepo;
+    private final ClientRepo clientRepo;
+    private final EmployeeRepo employeeRepo;
+    private final CompanyRepo companyRepo;
+    private final PetRepo petRepo;
+    private final AccessCheck accessCheck;
 
     @GetMapping(value = "/allUsers")
     public Iterable<User> getAllUsers(@RequestParam int userId) {

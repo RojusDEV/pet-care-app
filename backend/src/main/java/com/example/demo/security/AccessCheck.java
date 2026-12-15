@@ -3,15 +3,15 @@ package com.example.demo.security;
 import com.example.demo.model.Reservation;
 import com.example.demo.model.User;
 import com.example.demo.repos.UserRepo;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.server.ResponseStatusException;
 
 @Component
+@RequiredArgsConstructor
 public class AccessCheck {
-    @Autowired
-    private UserRepo userRepo;
+    private final UserRepo userRepo;
 
     public User getUser(int userId) {
         User user = userRepo.findById(userId)

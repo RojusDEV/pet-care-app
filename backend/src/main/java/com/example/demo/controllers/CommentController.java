@@ -8,7 +8,7 @@ import com.example.demo.repos.CommentRepo;
 import com.example.demo.repos.UserRepo;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,11 +19,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping(path = "/comments")
+@RequiredArgsConstructor
 public class CommentController {
-    @Autowired
-    private CommentRepo commentRepo;
-    @Autowired
-    private UserRepo userRepo;
+    private final CommentRepo commentRepo;
+    private final UserRepo userRepo;
 
     @GetMapping(value = "/provider/{id}")
     public List<Comment> getProviderComments(@PathVariable int id) {
