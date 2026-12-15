@@ -34,8 +34,26 @@ public class MessagesTab {
     public void initialize() {
         messageList.getSelectionModel().selectedItemProperty()
                 .addListener((obs, oldMessage, newMessage) -> {
-                    if (newMessage != null) fillFormFromMessage(newMessage);
+                    if (newMessage == null) return;
+                    markReadIfReceiver(newMessage);
+                    fillFormFromMessage(newMessage);
                 });
+        messageList.setCellFactory(list -> new ListCell<>() {
+            @Override
+            protected void updateItem(Message message, boolean empty) {
+                super.updateItem(message, empty);
+                setText(empty || message == null ? null : message.toString());
+                setStyle(message != null && !message.isRead() ? "-fx-font-weight: bold;" : "");
+            }
+        });
+    }
+
+    private void markReadIfReceiver(Message message) {
+        if (message.isRead() || currentUser == null || message.getReceiver() == null
+                || message.getReceiver().getId() != currentUser.getId()) return;
+        message.setReadAt(LocalDateTime.now());
+        hibernate.update(message);
+        messageList.refresh();
     }
 
     public void setCurrentUser(User user) {
